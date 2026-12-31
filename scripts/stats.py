@@ -39,14 +39,16 @@ def render(user):
     weeks = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in calendar["weeks"]]
     sizes, colors = Counter(), {}
     for repo in user["repositories"]["nodes"]:
-        for edge in repo["languages"]["edges"]:
-            sizes[edge["node"]["name"]] += edge["size"]
+        edges = repo["languages"]["edges"]
+        repo_total = sum(edge["size"] for edge in edges) or 1
+        for edge in edges:  # cada repo pesa lo mismo, sin importar su tamaño
+            sizes[edge["node"]["name"]] += edge["size"] / repo_total
             colors[edge["node"]["name"]] = edge["node"]["color"] or "#7d7be8"
     top = sizes.most_common(6)
     total = sum(size for _, size in top) or 1
 
     numbers = [
-        (calendar["totalContributions"], "contribuciones, último año"),
+        (calendar["totalContributions"], "contribuciones públicas, 1 año"),
         (user["repositories"]["totalCount"], "repositorios públicos"),
         (user["pullRequests"]["totalCount"], "pull requests"),
     ]
@@ -65,7 +67,7 @@ def render(user):
         )
     out.append('<text x="268" y="44" class="m">actividad por semana</text>')
 
-    out.append('<text x="566" y="44" class="m">lenguajes en repos públicos</text>')
+    out.append('<text x="566" y="44" class="m">lenguajes, promedio por repo</text>')
     x = 566
     for name, size in top:
         width = 298 * size / total
