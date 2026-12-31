@@ -29,7 +29,7 @@ Soy Ingeniero en Informática de Duoc UC y desarrollador full stack con foco en 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>Sto-Therm</h3>
+      <h3><a href="https://sto-institute-chile.cl/">Sto-Therm</a></h3>
       <p>Capacitación y calculadora térmica para Sto Chile, sobre un mapa de 411 zonas del país. Práctica profesional en un proyecto i-Corp de Duoc UC.</p>
       <p><code>React</code> <code>Node.js</code> <code>PostGIS</code> <code>ArcGIS</code></p>
     </td>
